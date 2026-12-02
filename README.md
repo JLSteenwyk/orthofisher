@@ -77,7 +77,7 @@ export PATH=$PATH:/home/steenwj/SOFTWARE/hmmer-3.1b2-linux-intel-x86_64/binaries
 
 ### 2) Install orthofisher
 
-Supported Python versions: **3.10, 3.11, 3.12, and 3.13**.
+Supported Python versions: **3.12, 3.13, 3.14, and 3.15**.
 
 **If you are having trouble installing orthofisher, please contact the lead developer, Jacob L. Steenwyk, via [email](https://jlsteenwyk.com/contact.html) or [twitter](https://twitter.com/jlsteenwyk) to get help.**
 

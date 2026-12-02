@@ -1,5 +1,5 @@
 import pytest
-from argparse import Namespace
+from argparse import ArgumentParser, Namespace
 
 from orthofisher.args_processing import process_args
 from orthofisher.exceptions import InputValidationError
@@ -136,6 +136,8 @@ class TestParser(object):
         parser = create_parser()
         assert parser.add_help == False
         assert parser.conflict_handler == 'error'
-        assert parser.prog == '__main__.py'
+        # Python 3.14 changed argparse's default prog under `python -m`, so
+        # compare with the default rather than a fixed name.
+        assert parser.prog == ArgumentParser().prog
 
         
