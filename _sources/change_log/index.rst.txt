@@ -8,6 +8,10 @@ Change log
 
 Major changes to orthofisher are summarized here.
 
+**Unreleased**:
+
+- orthofisher now requires Python 3.12 or newer and is tested on Python 3.12–3.15.
+
 **1.1.3**:
 
 - Added ``--seq-type`` with ``protein``, ``nucleotide``, and ``auto`` modes.
