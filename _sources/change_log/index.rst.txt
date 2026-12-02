@@ -8,9 +8,10 @@ Change log
 
 Major changes to orthofisher are summarized here.
 
-**Unreleased**:
+**1.2.0**:
 
 - orthofisher now requires Python 3.12 or newer and is tested on Python 3.12–3.15.
+- 1.1.3 was not published to PyPI, so this release also brings ``--seq-type`` and ``--resume`` to PyPI.
 
 **1.1.3**:
 
