@@ -5,6 +5,5 @@ coverage:
   range: "70...95"
 ignore:
   - "tests"
-  - "runner.py"
   - "setup.py"
   - "orthofisher/__main__.py"

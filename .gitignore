@@ -158,3 +158,6 @@ submitting_to_conda.txt
 
 audit.sh
 audit_results/
+
+# macOS
+.DS_Store
