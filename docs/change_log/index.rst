@@ -8,6 +8,10 @@ Change log
 
 Major changes to orthofisher are summarized here.
 
+**Unreleased**:
+
+- Removed the unused Cython dependency.
+
 **1.2.0**:
 
 - orthofisher now requires Python 3.12 or newer and is tested on Python 3.12–3.15.

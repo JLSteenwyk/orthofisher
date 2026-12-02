@@ -1,6 +1,5 @@
 biopython==1.88
 coverage==7.18.0
-Cython==3.0.4
 iniconfig==2.0.0
 mock==5.1.0
 numpy==1.26.4; python_version < "3.13"
