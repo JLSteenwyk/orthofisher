@@ -19,7 +19,7 @@ CLASSIFIERS = [
     'Topic :: Scientific/Engineering',
 ]
 
-REQUIRES = ["biopython>=1.82", "numpy>=1.24.0", "tqdm>=4.66.1"]
+REQUIRES = ["biopython>=1.82", "numpy>=1.24.0", "tqdm>=4.66.3"]
 
 setup(
     name="orthofisher",
