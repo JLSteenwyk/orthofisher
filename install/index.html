@@ -6,10 +6,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Install &mdash; orthofisher  documentation</title>
+  <title>Installation &mdash; orthofisher  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b745eb55" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=aff0ba25" />
 
   
     <link rel="shortcut icon" href="../_static/flavicon.png"/>
@@ -22,7 +22,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Tutorial" href="../tutorial/index.html" />
-    <link rel="prev" title="Arguments" href="../arguments/index.html" /> 
+    <link rel="prev" title="Find genes across proteomes with HMMs" href="../index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -45,18 +45,27 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../arguments/index.html">Arguments</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Install</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#prerequisite">1) Prerequisite</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#install-orthofisher">2) Install orthofisher</a></li>
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#install-with-conda">Install with conda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#install-from-pypi">Install from PyPI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#install-from-source">Install from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#check-hmmer">Check HMMER</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorial/index.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Change log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Use orthofisher</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../arguments/index.html">Arguments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../frequently_asked_questions/index.html">Frequently asked questions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Other software</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../frequently_asked_questions/index.html">FAQ</a></li>
 </ul>
 
         </div>
@@ -64,8 +73,47 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">orthofisher</a>
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="../index.html">orthofisher</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -73,7 +121,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Install</li>
+      <li class="breadcrumb-item active">Installation</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -82,70 +130,60 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="install">
-<h1>Install<a class="headerlink" href="#install" title="Link to this heading"></a></h1>
-<hr class="docutils" />
-<section id="prerequisite">
-<h2>1) Prerequisite<a class="headerlink" href="#prerequisite" title="Link to this heading"></a></h2>
-<p>Before installing orthofisher, please first install <a class="reference external" href="http://hmmer.org/download.html">HMMER3</a> and
-add HMMER to your <em>.bashrc</em> path. For example, my <em>.bashrc</em> has the following:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$PATH</span>:/home/steenwj/SOFTWARE/hmmer-3.1b2-linux-intel-x86_64/binaries
+  <section id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<p>orthofisher supports Python 3.12 through 3.15. It runs searches with
+<a class="reference external" href="http://hmmer.org/">HMMER 3</a>, so <code class="docutils literal notranslate"><span class="pre">hmmsearch</span></code> (and <code class="docutils literal notranslate"><span class="pre">nhmmer</span></code> for
+nucleotide HMMs) must be on your <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
+<section id="install-with-conda">
+<h2>Install with conda<a class="headerlink" href="#install-with-conda" title="Link to this heading"></a></h2>
+<p>Install the <a class="reference external" href="https://anaconda.org/bioconda/orthofisher">Bioconda package</a>
+and HMMER into a dedicated environment.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>orthofisher<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>-c<span class="w"> </span>bioconda<span class="w"> </span>orthofisher<span class="w"> </span>hmmer
+conda<span class="w"> </span>activate<span class="w"> </span>orthofisher
+orthofisher<span class="w"> </span>--help
 </pre></div>
-</div>
-<div class="line-block">
-<div class="line"><br /></div>
 </div>
 </section>
-<section id="install-orthofisher">
-<h2>2) Install orthofisher<a class="headerlink" href="#install-orthofisher" title="Link to this heading"></a></h2>
-<p>If you are having trouble installing orthofisher, please contact the lead developer, <a class="reference external" href="https://jlsteenwyk.com">Jacob L.
-Steenwyk</a> , via <a class="reference external" href="https://jlsteenwyk.com/contact.html">email</a> or <a class="reference external" href="https://twitter.com/jlsteenwyk">twitter</a>
-to get help.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p>To install via <em>anaconda</em>, execute the follwoing command:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>jlsteenwyk<span class="w"> </span>orthofisher
+<section id="install-from-pypi">
+<h2>Install from PyPI<a class="headerlink" href="#install-from-pypi" title="Link to this heading"></a></h2>
+<p>Install HMMER first, either from the <a class="reference external" href="http://hmmer.org/">HMMER website</a>
+or with a package manager such as <code class="docutils literal notranslate"><span class="pre">brew</span> <span class="pre">install</span> <span class="pre">hmmer</span></code> or
+<code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">hmmer</span></code>. Then create a virtual environment and install
+orthofisher into it.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>orthofisher
+orthofisher<span class="w"> </span>--help
 </pre></div>
 </div>
-<p>Visit here for more information: <a class="reference external" href="https://anaconda.org/jlsteenwyk/clipkit">https://anaconda.org/jlsteenwyk/clipkit</a></p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p>To install via <em>pip</em>, execute the follwoing command:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>orthofisher
-</pre></div>
-</div>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p>To install from source, execute the follwoing command:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># download</span>
-git<span class="w"> </span>clone<span class="w"> </span>https://github.com/JLSteenwyk/orthofisher.git
-<span class="c1"># change dir</span>
-<span class="nb">cd</span><span class="w"> </span>orthofisher/
-<span class="c1"># install</span>
+<p>Keep the environment active while using orthofisher. Run <code class="docutils literal notranslate"><span class="pre">deactivate</span></code>
+when you finish.</p>
+</section>
+<section id="install-from-source">
+<h2>Install from source<a class="headerlink" href="#install-from-source" title="Link to this heading"></a></h2>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/JLSteenwyk/orthofisher.git
+<span class="nb">cd</span><span class="w"> </span>orthofisher
+python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 make<span class="w"> </span>install
 </pre></div>
 </div>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p>If you run into software dependency issues, install orthofisher in a virtual environment.
-To do so, create your virtual environment with the following command:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># create virtual environment</span>
-python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-<span class="c1"># activate virtual environment</span>
-<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+</section>
+<section id="check-hmmer">
+<h2>Check HMMER<a class="headerlink" href="#check-hmmer" title="Link to this heading"></a></h2>
+<p>If HMMER is missing, orthofisher stops with
+<code class="docutils literal notranslate"><span class="pre">FileNotFoundError:</span> <span class="pre">[Errno</span> <span class="pre">2]</span> <span class="pre">No</span> <span class="pre">such</span> <span class="pre">file</span> <span class="pre">or</span> <span class="pre">directory:</span> <span class="pre">'hmmsearch'</span></code>.
+Check that the programs are on your <code class="docutils literal notranslate"><span class="pre">PATH</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>hmmsearch<span class="w"> </span>-h
 </pre></div>
 </div>
-<p>Next, install the software using your preferred method above. Thereafter, you will be able to use orthofisher.</p>
-<p>To deactivate your virtual environment, use the following command:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># deactivate virtual environment</span>
-deactivate
+<p>If you built HMMER yourself, add its binary directory to <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, for example
+in <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PATH</span><span class="s2">:/path/to/hmmer/bin"</span>
 </pre></div>
 </div>
-<p><strong>Note, if you install via a virtual environment, the environment must be activated to use orthofisher.</strong></p>
+<p>Continue to <a class="reference internal" href="../tutorial/index.html"><span class="doc">the tutorial</span></a> to build HMMs and run a search.</p>
 </section>
 </section>
 
@@ -153,7 +191,7 @@ deactivate
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../arguments/index.html" class="btn btn-neutral float-left" title="Arguments" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../index.html" class="btn btn-neutral float-left" title="Find genes across proteomes with HMMs" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="../tutorial/index.html" class="btn btn-neutral float-right" title="Tutorial" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

@@ -6,8 +6,6 @@ can be used for the identification of single copy orthologous genes or estimatio
 
 |
 
-^^^^^
-
 Performance Assessment
 ----------------------
 Using 1,530 sequence similarity searches across six model eukaryotic proteomes, the performance of orthofisher
@@ -20,8 +18,6 @@ We also compared the orthofisher and BUSCO pipelines to OrthoFinder and found al
 about similarities and differences can be examined further in our manuscript.
 
 |
-
-^^^^^
 
 The Team
 --------

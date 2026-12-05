@@ -6,10 +6,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Introduction &mdash; orthofisher  documentation</title>
+  <title>Find genes across proteomes with HMMs &mdash; orthofisher  documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=b745eb55" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=aff0ba25" />
 
   
     <link rel="shortcut icon" href="_static/flavicon.png"/>
@@ -21,7 +21,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="About" href="about/index.html" /> 
+    <link rel="next" title="Installation" href="install/index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -44,14 +44,21 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul>
-<li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="arguments/index.html">Arguments</a></li>
-<li class="toctree-l1"><a class="reference internal" href="install/index.html">Install</a></li>
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="install/index.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorial/index.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Use orthofisher</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="arguments/index.html">Arguments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">Frequently asked questions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Other software</a></li>
-<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ</a></li>
 </ul>
 
         </div>
@@ -59,8 +66,47 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="#">orthofisher</a>
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="#">orthofisher</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -68,7 +114,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Introduction</li>
+      <li class="breadcrumb-item active">Find genes across proteomes with HMMs</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -77,67 +123,65 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <a class="reference external image-reference" href="https://jlsteenwyk.com/orthofisher"><img alt="_images/orthofisher.jpg" class="align-center" src="_images/orthofisher.jpg" style="width: 55%;" />
-</a>
-<hr class="docutils" />
-<section id="introduction">
-<h1>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h1>
-<p>Automated and high-throughout identification of a predetermined set of putative orthologous genes can be
-a helpful task for phylogenomics/phylogenetics, gene family copy number determination, etc.</p>
-<p>To facilitate these analyses, <strong>orthofisher</strong> conducts automated HMMsearches among a set of proteomes using
-a predetermined set of orthologs. Sequence similarity searches classify results as multi-copy, single-copy,
-or absent in a given proteome. For the purposes of phylogenomics/phylogenetics, multi-fasta files are generated
-for all sequences as well as those that are single-copy; for gene family copy number determination, easily
-parsed output files contain absolute copy number of hits from the sequence similarity search.</p>
-<p>If you found orthofisher useful, please cite orthofisher: a broadly applicable tool for automated gene
-identification and retrieval. Steenwyk &amp; Rokas 2021, G3: Genes | Genomes | Genetics. doi:
-<a class="reference external" href="https://jlsteenwyk.com/publication_pdfs/2021_Steenwyk_and_Rokas_G3.pdf">10.1093/g3journal/jkab250</a>.</p>
-<hr class="docutils" />
-<div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="about/index.html#performance-assessment">Performance Assessment</a></li>
-<li class="toctree-l2"><a class="reference internal" href="about/index.html#the-team">The Team</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="arguments/index.html">Arguments</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="arguments/index.html#required">Required</a></li>
-<li class="toctree-l2"><a class="reference internal" href="arguments/index.html#optional">Optional</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="install/index.html">Install</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="install/index.html#prerequisite">1) Prerequisite</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install/index.html#install-orthofisher">2) Install orthofisher</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="tutorial/index.html">Tutorial</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="tutorial/index.html#creating-hmms">1) Creating HMMs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial/index.html#download-the-test-data">2) Download the test data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial/index.html#run-orthofisher">3) Run orthofisher</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial/index.html#examine-output">4) Examine output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial/index.html#estimating-gene-family-copy-number">5) Estimating gene family copy number</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial/index.html#running-orthofisher-faster">6) Running orthofisher faster</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Other software</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="other_software/index.html#clipkit">ClipKIT</a></li>
-<li class="toctree-l2"><a class="reference internal" href="other_software/index.html#phykit">PhyKIT</a></li>
-<li class="toctree-l2"><a class="reference internal" href="other_software/index.html#treehouse">treehouse</a></li>
-<li class="toctree-l2"><a class="reference internal" href="other_software/index.html#ggpubfigs">ggpubfigs</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ</a></li>
-</ul>
+  <section class="docs-home" id="find-genes-across-proteomes-with-hmms">
+<span id="orthofisher"></span><h1>Find genes across proteomes with HMMs<a class="headerlink" href="#find-genes-across-proteomes-with-hmms" title="Link to this heading"></a></h1>
+<div class="docs-intro docutils container">
+<p>orthofisher searches proteomes with profile hidden Markov models (HMMs),
+classifies each gene as single-copy, multi-copy, or absent, and collects
+the single-copy sequences for phylogenomics.</p>
 </div>
-<hr class="docutils" />
+<section id="quick-start">
+<h2>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
+<p>orthofisher needs Python 3.12–3.15 and <a class="reference external" href="http://hmmer.org/">HMMER 3</a>.
+Download the <a class="reference download internal" download="" href="_downloads/975936890e1722edb688af9d88632067/orthofisher_tutorial.tar.gz"><code class="xref download docutils literal notranslate"><span class="pre">tutorial</span> <span class="pre">dataset</span></code></a>
+and run the commands from the directory containing that file.</p>
+<div class="docs-first-command docutils container">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>orthofisher<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>-c<span class="w"> </span>bioconda<span class="w"> </span>orthofisher<span class="w"> </span>hmmer
+conda<span class="w"> </span>activate<span class="w"> </span>orthofisher
+tar<span class="w"> </span>-xzf<span class="w"> </span>orthofisher_tutorial.tar.gz
+<span class="nb">cd</span><span class="w"> </span>orthofisher_tutorial
+orthofisher<span class="w"> </span>-m<span class="w"> </span>hmms.txt<span class="w"> </span>-f<span class="w"> </span>fasta_arg.txt
+</pre></div>
+</div>
+</div>
+<p>This searches four proteomes with two HMMs and writes <code class="docutils literal notranslate"><span class="pre">orthofisher_output/</span></code>.
+Both genes are single-copy in the two fungal proteomes, so each file in
+<code class="docutils literal notranslate"><span class="pre">orthofisher_output/scog/</span></code> holds one sequence per species.
+See <a class="reference internal" href="install/index.html"><span class="doc">the installation guide</span></a> for pip, source installs,
+and installing HMMER.</p>
+</section>
+<section id="explore-the-docs">
+<h2>Explore the docs<a class="headerlink" href="#explore-the-docs" title="Link to this heading"></a></h2>
+<div class="docs-paths docutils container">
+<dl class="simple">
+<dt><a class="reference internal" href="tutorial/index.html"><span class="doc">Work through the tutorial</span></a></dt><dd><p>Build HMMs, run a search, read the summaries, and estimate gene family copy number.</p>
+</dd>
+<dt><a class="reference internal" href="arguments/index.html"><span class="doc">Look up arguments</span></a></dt><dd><p>Set e-value and bitscore thresholds, output, search mode, and resumed runs.</p>
+</dd>
+<dt><a class="reference internal" href="about/index.html"><span class="doc">Review performance</span></a></dt><dd><p>See how orthofisher compares with BUSCO and OrthoFinder.</p>
+</dd>
+</dl>
+</div>
+</section>
+<section id="citation">
+<h2>Citation<a class="headerlink" href="#citation" title="Link to this heading"></a></h2>
+<p>If you use orthofisher, cite Steenwyk and Rokas (2021), <em>orthofisher: a broadly
+applicable tool for automated gene identification and retrieval</em>, G3: Genes |
+Genomes | Genetics, <a class="reference external" href="https://doi.org/10.1093/g3journal/jkab250">doi:10.1093/g3journal/jkab250</a>.</p>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
+</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="about/index.html" class="btn btn-neutral float-right" title="About" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="install/index.html" class="btn btn-neutral float-right" title="Installation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
