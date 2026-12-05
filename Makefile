@@ -1,6 +1,6 @@
 install:
 	# install
-	python setup.py install
+	python -m pip install .
 
 test.unit:
 	# test units

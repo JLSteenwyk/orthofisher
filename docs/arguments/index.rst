@@ -8,8 +8,6 @@ Further clarification about the usage of these parameters may be gained from che
 
 |
 
-^^^^^
-
 Required
 ########
 **-f, \-\-fasta**:

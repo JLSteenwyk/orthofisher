@@ -85,7 +85,6 @@ html_theme = "sphinx_rtd_theme"
 # documentation.
 #
 html_theme_options = {
-    "body_max_width": "900px",
     'logo_only': True,
     'analytics_id': 'UA-104875636-1'
 }
@@ -144,8 +143,8 @@ latex_elements = {
 latex_documents = [
     (
         master_doc,
-        "phykit.tex",
-        "phykit Documentation",
+        "orthofisher.tex",
+        "orthofisher Documentation",
         "Jacob L. Steenwyk \\textless{}jlsteenwyk@gmail.com\\textgreater{}",
         "manual",
     ),
@@ -156,7 +155,7 @@ latex_documents = [
 
 # One entry per manual page. List of tuples
 # (source start file, name, description, authors, manual section).
-man_pages = [(master_doc, "phykit", "phykit Documentation", [author], 1)]
+man_pages = [(master_doc, "orthofisher", "orthofisher Documentation", [author], 1)]
 
 
 # -- Options for Texinfo output ----------------------------------------------
@@ -167,11 +166,11 @@ man_pages = [(master_doc, "phykit", "phykit Documentation", [author], 1)]
 texinfo_documents = [
     (
         master_doc,
-        "phykit",
-        "phykit Documentation",
+        "orthofisher",
+        "orthofisher Documentation",
         author,
-        "phykit",
-        "A data transformation engine.",
+        "orthofisher",
+        "Automated identification and retrieval of genes using HMMs.",
         "Miscellaneous",
     ),
 ]
