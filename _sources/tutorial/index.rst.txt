@@ -31,8 +31,8 @@ Unzip the directory and from within the new directory, and generate alignments f
 of protein sequences. To do so, I will use `Clustal Omega
 <https://www.ebi.ac.uk/jdispatcher/msa/clustalo>`_, which is available through EMBL-EBI.
 However, other alignment software like `MAFFT <https://mafft.cbrc.jp/alignment/software/>`_ can be used.
-Next, use the resulting alignments as input into the hmmbuild function from the HMMER suite
-using the following commands:
+This optional model-building step uses the ``hmmbuild`` command from the HMMER suite.
+If you already have HMMs or are using the downloadable tutorial dataset, skip to step 2.
 
 .. code-block:: shell
 

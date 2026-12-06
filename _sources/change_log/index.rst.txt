@@ -6,8 +6,10 @@ Change log
 
 Major changes to orthofisher are summarized here.
 
-**Unreleased**:
+**1.3.0**
 
+- Protein and nucleotide searches now use PyHMMER, which pip installs with orthofisher.
+- Users can run searches without installing the HMMER command-line tools or changing their ``PATH``.
 - Removed the unused Cython dependency.
 
 **1.2.0**:

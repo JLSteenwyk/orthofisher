@@ -132,12 +132,13 @@ the single-copy sequences for phylogenomics.</p>
 </div>
 <section id="quick-start">
 <h2>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
-<p>orthofisher needs Python 3.12–3.15 and <a class="reference external" href="http://hmmer.org/">HMMER 3</a>.
+<p>Use Python 3.12–3.15. Pip installs PyHMMER with orthofisher.
 Download the <a class="reference download internal" download="" href="_downloads/975936890e1722edb688af9d88632067/orthofisher_tutorial.tar.gz"><code class="xref download docutils literal notranslate"><span class="pre">tutorial</span> <span class="pre">dataset</span></code></a>
 and run the commands from the directory containing that file.</p>
 <div class="docs-first-command docutils container">
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>orthofisher<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>-c<span class="w"> </span>bioconda<span class="w"> </span>orthofisher<span class="w"> </span>hmmer
-conda<span class="w"> </span>activate<span class="w"> </span>orthofisher
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>orthofisher
 tar<span class="w"> </span>-xzf<span class="w"> </span>orthofisher_tutorial.tar.gz
 <span class="nb">cd</span><span class="w"> </span>orthofisher_tutorial
 orthofisher<span class="w"> </span>-m<span class="w"> </span>hmms.txt<span class="w"> </span>-f<span class="w"> </span>fasta_arg.txt
@@ -147,8 +148,7 @@ orthofisher<span class="w"> </span>-m<span class="w"> </span>hmms.txt<span class
 <p>This searches four proteomes with two HMMs and writes <code class="docutils literal notranslate"><span class="pre">orthofisher_output/</span></code>.
 Both genes are single-copy in the two fungal proteomes, so each file in
 <code class="docutils literal notranslate"><span class="pre">orthofisher_output/scog/</span></code> holds one sequence per species.
-See <a class="reference internal" href="install/index.html"><span class="doc">the installation guide</span></a> for pip, source installs,
-and installing HMMER.</p>
+See <a class="reference internal" href="install/index.html"><span class="doc">the installation guide</span></a> for pip, conda environments, and source installs.</p>
 </section>
 <section id="explore-the-docs">
 <h2>Explore the docs<a class="headerlink" href="#explore-the-docs" title="Link to this heading"></a></h2>

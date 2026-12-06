@@ -127,16 +127,16 @@
   <section id="faq">
 <span id="id1"></span><h1>FAQ<a class="headerlink" href="#faq" title="Link to this heading"></a></h1>
 <p><strong>How do I troubleshoot installation?</strong></p>
-<p>Follow the steps in <a class="reference internal" href="../install/index.html"><span class="doc">the installation guide</span></a>, including
-installing HMMER. If you are still running into issues, please contact the main
+<p>Follow the steps in <a class="reference internal" href="../install/index.html"><span class="doc">the installation guide</span></a>. If you are still running into issues, please contact the main
 software developer via <a class="reference external" href="https://jlsteenwyk.com/contact.html">email</a> or
 <a class="reference external" href="https://twitter.com/jlsteenwyk">twitter</a>.</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
 <p><strong>Why does orthofisher stop with</strong> <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code> <strong>for</strong> <code class="docutils literal notranslate"><span class="pre">hmmsearch</span></code><strong>?</strong></p>
-<p>orthofisher cannot find HMMER. Install HMMER and make sure <code class="docutils literal notranslate"><span class="pre">hmmsearch</span></code> is on
-your <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, as described in <a class="reference internal" href="../install/index.html"><span class="doc">the installation guide</span></a>.</p>
+<p>Versions through 1.2.0 use the HMMER executables. Check your installed
+version with <code class="docutils literal notranslate"><span class="pre">orthofisher</span> <span class="pre">--version</span></code>. To use PyHMMER, upgrade in the same
+environment with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--upgrade</span> <span class="pre">orthofisher</span></code>.</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>

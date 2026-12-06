@@ -158,7 +158,10 @@ A fraction threshold to specify the bitscore threshold for sequences to be consi
 specifically, if a hit has a bitscore less than the specified fraction, the gene will not be considered
 sufficiently similar to be considered putatively orthologous. Value must range from 0 to 1 (default: 0.85).</p>
 <p><strong>-c, --cpu</strong>:
-Specify the number of parallel CPU workers to use for multithreading (default: 2). This argument is passed to HMMER.</p>
+Specify the number of CPU workers available to PyHMMER for each search (default: 2).
+With multiple workers, protein searches load one target FASTA into memory. Use <code class="docutils literal notranslate"><span class="pre">--cpu</span> <span class="pre">1</span></code>
+to stream large protein FASTA files. Nucleotide searches stream the FASTA and can process
+multiple profiles in the same HMM file in parallel.</p>
 <p><strong>-o, --output_dir</strong>:
 Name of the outputted directory with all results from the orthofisher run (default: orthofisher_output).</p>
 <p><strong>--seq-type</strong>:

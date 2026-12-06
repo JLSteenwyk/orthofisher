@@ -157,8 +157,8 @@ Next, I downloaded the aligned FASTA sequences for each gene, which can be downl
 <a class="reference download internal" download="" href="../_downloads/5f807891cd2926fbcc3bf875dfa07413/gal_sequences.tar.gz"><code class="xref download docutils literal notranslate"><span class="pre">GAL</span> <span class="pre">alignments</span></code></a></strong></p><p>Unzip the directory and from within the new directory, and generate alignments for each set
 of protein sequences. To do so, I will use <a class="reference external" href="https://www.ebi.ac.uk/jdispatcher/msa/clustalo">Clustal Omega</a>, which is available through EMBL-EBI.
 However, other alignment software like <a class="reference external" href="https://mafft.cbrc.jp/alignment/software/">MAFFT</a> can be used.
-Next, use the resulting alignments as input into the hmmbuild function from the HMMER suite
-using the following commands:</p>
+This optional model-building step uses the <code class="docutils literal notranslate"><span class="pre">hmmbuild</span></code> command from the HMMER suite.
+If you already have HMMs or are using the downloadable tutorial dataset, skip to step 2.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>hmmbuild<span class="w"> </span>Gal1p.hmm<span class="w"> </span>Gal1p.aln.faa
 $<span class="w"> </span>hmmbuild<span class="w"> </span>Gal7p.hmm<span class="w"> </span>Gal7p.aln.faa
 $<span class="w"> </span>hmmbuild<span class="w"> </span>Gal10p.hmm<span class="w"> </span>Gal10p.aln.faa

@@ -51,7 +51,6 @@
 <li class="toctree-l2"><a class="reference internal" href="#install-with-conda">Install with conda</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#install-from-pypi">Install from PyPI</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#install-from-source">Install from source</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#check-hmmer">Check HMMER</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorial/index.html">Tutorial</a></li>
@@ -132,25 +131,23 @@
              
   <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
-<p>orthofisher supports Python 3.12 through 3.15. It runs searches with
-<a class="reference external" href="http://hmmer.org/">HMMER 3</a>, so <code class="docutils literal notranslate"><span class="pre">hmmsearch</span></code> (and <code class="docutils literal notranslate"><span class="pre">nhmmer</span></code> for
-nucleotide HMMs) must be on your <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
+<p>orthofisher supports Python 3.12 through 3.15. Installing orthofisher with pip
+or from source also installs PyHMMER for protein and nucleotide searches.</p>
 <section id="install-with-conda">
 <h2>Install with conda<a class="headerlink" href="#install-with-conda" title="Link to this heading"></a></h2>
-<p>Install the <a class="reference external" href="https://anaconda.org/bioconda/orthofisher">Bioconda package</a>
-and HMMER into a dedicated environment.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>orthofisher<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>-c<span class="w"> </span>bioconda<span class="w"> </span>orthofisher<span class="w"> </span>hmmer
+<p>To use the current PyPI release in a conda environment:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>orthofisher<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.14<span class="w"> </span>pip
 conda<span class="w"> </span>activate<span class="w"> </span>orthofisher
-orthofisher<span class="w"> </span>--help
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>orthofisher
+orthofisher<span class="w"> </span>--version
 </pre></div>
 </div>
+<p><a class="reference external" href="https://anaconda.org/bioconda/orthofisher">Bioconda</a> also distributes
+orthofisher. Its 1.2.0 package requires the HMMER command-line tools.</p>
 </section>
 <section id="install-from-pypi">
 <h2>Install from PyPI<a class="headerlink" href="#install-from-pypi" title="Link to this heading"></a></h2>
-<p>Install HMMER first, either from the <a class="reference external" href="http://hmmer.org/">HMMER website</a>
-or with a package manager such as <code class="docutils literal notranslate"><span class="pre">brew</span> <span class="pre">install</span> <span class="pre">hmmer</span></code> or
-<code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">hmmer</span></code>. Then create a virtual environment and install
-orthofisher into it.</p>
+<p>Create a virtual environment and install orthofisher into it.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 <span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>orthofisher
@@ -167,20 +164,6 @@ when you finish.</p>
 python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 <span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 make<span class="w"> </span>install
-</pre></div>
-</div>
-</section>
-<section id="check-hmmer">
-<h2>Check HMMER<a class="headerlink" href="#check-hmmer" title="Link to this heading"></a></h2>
-<p>If HMMER is missing, orthofisher stops with
-<code class="docutils literal notranslate"><span class="pre">FileNotFoundError:</span> <span class="pre">[Errno</span> <span class="pre">2]</span> <span class="pre">No</span> <span class="pre">such</span> <span class="pre">file</span> <span class="pre">or</span> <span class="pre">directory:</span> <span class="pre">'hmmsearch'</span></code>.
-Check that the programs are on your <code class="docutils literal notranslate"><span class="pre">PATH</span></code>:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>hmmsearch<span class="w"> </span>-h
-</pre></div>
-</div>
-<p>If you built HMMER yourself, add its binary directory to <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, for example
-in <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code>:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PATH</span><span class="s2">:/path/to/hmmer/bin"</span>
 </pre></div>
 </div>
 <p>Continue to <a class="reference internal" href="../tutorial/index.html"><span class="doc">the tutorial</span></a> to build HMMs and run a search.</p>
