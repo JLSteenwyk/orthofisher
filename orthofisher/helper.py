@@ -1,10 +1,13 @@
 import os
 import os.path
 import shutil
-import subprocess
 import csv
 from dataclasses import dataclass
+from itertools import chain
 from pathlib import Path
+
+import pyhmmer
+from pyhmmer import easel, hmmer, plan7
 
 from .exceptions import HMMSearchError, OutputDirectoryExistsError, InputValidationError
 
@@ -78,27 +81,40 @@ def conduct_hmm_search(
     cpu: int,
     search_tool: str = "hmmsearch"
 ):
-    """
-    execute hmm search using subprocess
-    """
-    # execute hmmsearch
+    """Run a PyHMMER search and write its per-target HMMER table."""
     try:
-        subprocess.run(
-            [
-                search_tool, '--noali',
-                '--notextw', '-E', str(evalue),
-                '--cpu', str(cpu),
-                '--tblout', hmmsearch_out,
-                hmm, fasta
-            ],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.PIPE,
-            text=True,
-            check=True,
-        )
-    except subprocess.CalledProcessError as exc:
-        err = exc.stderr.strip() if exc.stderr else "hmmsearch failed without stderr output."
-        raise HMMSearchError(f"{search_tool} failed: {err}")
+        with plan7.HMMFile(hmm) as models:
+            first = models.read()
+            if first is None:
+                raise ValueError("the HMM file contains no models")
+            queries = chain((first,), models)
+            with easel.SequenceFile(
+                fasta, format="fasta", digital=True, alphabet=first.alphabet
+            ) as sequences:
+                if search_tool == "nhmmer":
+                    results = hmmer.nhmmer(queries, sequences, cpus=cpu, E=evalue)
+                elif search_tool == "hmmsearch":
+                    # PyHMMER shares an in-memory target block across protein search workers.
+                    targets = sequences.read_block() if cpu > 1 else sequences
+                    parallel = "targets" if cpu > 1 else "queries"
+                    results = hmmer.hmmsearch(queries, targets, cpus=cpu, E=evalue, parallel=parallel)
+                else:
+                    raise ValueError(f"unknown search tool {search_tool!r}")
+                with open(hmmsearch_out, "wb") as table:
+                    for index, hits in enumerate(results):
+                        hits.write(table, format="targets", header=index == 0)
+                    footer = (
+                        f"# Program:         {search_tool}\n"
+                        f"# Version:         PyHMMER {pyhmmer.__version__}\n"
+                        "# Pipeline mode:   SEARCH\n"
+                        f"# Query file:      {hmm}\n"
+                        f"# Target file:     {fasta}\n"
+                        f"# Option settings: E={evalue} cpus={cpu}\n"
+                        "# [ok]\n"
+                    )
+                    table.write(footer.encode())
+    except (OSError, ValueError, RuntimeError, EOFError) as exc:
+        raise HMMSearchError(f"{search_tool} failed for {hmm} against {fasta}: {exc}") from exc
 
 
 def determine_search_tool(
@@ -106,7 +122,7 @@ def determine_search_tool(
     hmm_path: str
 ) -> str:
     """
-    Resolve which HMMER search binary to use for this model.
+    Resolve which HMMER search algorithm to use for this model.
     """
     if seq_type == "protein":
         return "hmmsearch"

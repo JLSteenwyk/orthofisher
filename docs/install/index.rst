@@ -1,29 +1,28 @@
 Installation
 ============
 
-orthofisher supports Python 3.12 through 3.15. It runs searches with
-`HMMER 3 <http://hmmer.org/>`_, so ``hmmsearch`` (and ``nhmmer`` for
-nucleotide HMMs) must be on your ``PATH``.
+orthofisher supports Python 3.12 through 3.15. Installing orthofisher with pip
+or from source also installs PyHMMER for protein and nucleotide searches.
 
 Install with conda
 ------------------
 
-Install the `Bioconda package <https://anaconda.org/bioconda/orthofisher>`_
-and HMMER into a dedicated environment.
+To use the current PyPI release in a conda environment:
 
 .. code-block:: shell
 
-   conda create -n orthofisher -c conda-forge -c bioconda orthofisher hmmer
+   conda create -n orthofisher -c conda-forge python=3.14 pip
    conda activate orthofisher
-   orthofisher --help
+   python -m pip install orthofisher
+   orthofisher --version
+
+`Bioconda <https://anaconda.org/bioconda/orthofisher>`_ also distributes
+orthofisher. Its 1.2.0 package requires the HMMER command-line tools.
 
 Install from PyPI
 -----------------
 
-Install HMMER first, either from the `HMMER website <http://hmmer.org/>`_
-or with a package manager such as ``brew install hmmer`` or
-``sudo apt install hmmer``. Then create a virtual environment and install
-orthofisher into it.
+Create a virtual environment and install orthofisher into it.
 
 .. code-block:: shell
 
@@ -45,23 +44,5 @@ Install from source
    python -m venv .venv
    source .venv/bin/activate
    make install
-
-Check HMMER
------------
-
-If HMMER is missing, orthofisher stops with
-``FileNotFoundError: [Errno 2] No such file or directory: 'hmmsearch'``.
-Check that the programs are on your ``PATH``:
-
-.. code-block:: shell
-
-   hmmsearch -h
-
-If you built HMMER yourself, add its binary directory to ``PATH``, for example
-in ``~/.bashrc``:
-
-.. code-block:: shell
-
-   export PATH="$PATH:/path/to/hmmer/bin"
 
 Continue to :doc:`the tutorial </tutorial/index>` to build HMMs and run a search.

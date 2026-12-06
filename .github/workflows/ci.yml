@@ -22,9 +22,6 @@ jobs:
         pip install pytest
         pip install pytest-cov
         pip install mock
-    - name: Install HMMER
-      run: |
-        brew install hmmer
     - name: Run tests
       run: |
         make test.fast
@@ -48,9 +45,6 @@ jobs:
         pip install pytest
         pip install pytest-cov
         pip install mock
-    - name: Install HMMER
-      run: |
-        brew install hmmer
     - name: Generate coverage report
       run: |
         make test.coverage

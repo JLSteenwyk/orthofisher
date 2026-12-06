@@ -75,7 +75,8 @@ class TestIntegration(object):
             )
 
     @patch("builtins.print")
-    def test_integration(self, mocked_print):
+    def test_integration(self, mocked_print, monkeypatch):
+        monkeypatch.setenv("PATH", "")
         self._run_execute(
             fasta_file_list=f"{here.parent.parent}/samples/input.txt",
             hmms_file_list=f"{here.parent.parent}/samples/hmms.txt",
@@ -252,7 +253,8 @@ class TestIntegration(object):
             expect_hmmsearch_output=False,
         )
 
-    def test_integration_auto_mode_uses_nhmmer_for_nucleotide_hmms(self):
+    def test_integration_auto_mode_uses_nhmmer_for_nucleotide_hmms(self, monkeypatch):
+        monkeypatch.setenv("PATH", "")
         output_dir = "orthofisher_output_nucl_auto"
         self._run_execute(
             fasta_file_list=f"{here.parent.parent}/samples/input_nucl.txt",
@@ -277,6 +279,13 @@ class TestIntegration(object):
         for out_file in out_files:
             out_path = os.path.join(hmm_out_dir, out_file)
             assert "# Program:         nhmmer" in self._read_text(out_path)
+
+        summary = self._read_text(f"{output_dir}/long_summary.txt").splitlines()
+        assert len(summary) == 6
+        assert summary[0].split("\t") == [
+            "GCA_000002655.1_ASM265v1_cds_from_genomic.fna", "bena.fa.mafft.hmm",
+            "single-copy", "1", "lcl|CM000169.1_cds_EAL90418.1_931", "4.1e-59", "202.3",
+        ]
 
     def test_integration_resume_mode(self, tmp_path):
         output_resume = tmp_path / "resume_run"

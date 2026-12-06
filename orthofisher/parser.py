@@ -114,7 +114,7 @@ def create_parser():
             Value must range from 0 to 1 (default: 0.85).
 
         -c, --cpu
-            Specify the number of parallel CPU workers to use for multithreading (default: 2). This argument is passed to HMMER.
+            Specify the number of CPU workers available to PyHMMER for each search (default: 2).
 
         -o, --output_dir
             Name of the outputted directory with all results from the orthofisher run (default: orthofisher_output).

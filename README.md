@@ -72,16 +72,9 @@ For detailed instructions on usage and a tutorial, please see the [online docume
 
 <br/>
 
-### 1) Prerequisite
-Before installing orthofisher, please first install [HMMER3](http://hmmer.org/documentation.html) and add the HMMER to your .bashrc path. For example, my .bashrc has the following:
+### 1) Install orthofisher
 
-```shell
-export PATH=$PATH:/home/steenwj/SOFTWARE/hmmer-3.1b2-linux-intel-x86_64/binaries
-```
-
-<br/>
-
-### 2) Install orthofisher
+Installing orthofisher with pip or from source also installs PyHMMER. It provides the HMMER search engine for protein and nucleotide searches, so you can run orthofisher without installing HMMER command-line tools or changing your `PATH`.
 
 Supported Python versions: **3.12, 3.13, 3.14, and 3.15**.
 
@@ -89,11 +82,13 @@ Supported Python versions: **3.12, 3.13, 3.14, and 3.15**.
 
 <br/>
 
-To install via *anaconda*, execute the follwoing command:
-``` shell
-conda install -c jlsteenwyk orthofisher
+To install the current PyPI release in a conda environment, run
+
+```shell
+conda create -n orthofisher -c conda-forge python=3.14 pip
+conda activate orthofisher
+python -m pip install orthofisher
 ```
-Visit here for more information: https://anaconda.org/jlsteenwyk/orthofisher
 
 <br/>
 
@@ -135,7 +130,7 @@ deactivate
 
 <br />
 
-### 3) Run orthofisher
+### 2) Run orthofisher
 
 ```shell
 orthofisher -m hmms.txt -f fasta_arg.txt

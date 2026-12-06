@@ -14,7 +14,7 @@ Find genes across proteomes with HMMs
 Quick Start
 -----------
 
-orthofisher needs Python 3.12–3.15 and `HMMER 3 <http://hmmer.org/>`_.
+Use Python 3.12–3.15. Pip installs PyHMMER with orthofisher.
 Download the :download:`tutorial dataset <data/orthofisher_tutorial.tar.gz>`
 and run the commands from the directory containing that file.
 
@@ -22,8 +22,9 @@ and run the commands from the directory containing that file.
 
    .. code-block:: shell
 
-      conda create -n orthofisher -c conda-forge -c bioconda orthofisher hmmer
-      conda activate orthofisher
+      python -m venv .venv
+      source .venv/bin/activate
+      python -m pip install orthofisher
       tar -xzf orthofisher_tutorial.tar.gz
       cd orthofisher_tutorial
       orthofisher -m hmms.txt -f fasta_arg.txt
@@ -31,8 +32,7 @@ and run the commands from the directory containing that file.
 This searches four proteomes with two HMMs and writes ``orthofisher_output/``.
 Both genes are single-copy in the two fungal proteomes, so each file in
 ``orthofisher_output/scog/`` holds one sequence per species.
-See :doc:`the installation guide <install/index>` for pip, source installs,
-and installing HMMER.
+See :doc:`the installation guide <install/index>` for pip, conda environments, and source installs.
 
 Explore the docs
 ----------------
