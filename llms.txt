@@ -9,6 +9,8 @@
 - [Steenwyk and Rokas (2021), G3](https://doi.org/10.1093/g3journal/jkab250)
 - [Agent guide](https://github.com/JLSteenwyk/orthofisher/blob/main/AGENTS.md)
 - [Versioned software metadata](https://jlsteenwyk.com/orthofisher/software.jsonld)
+- [Citation metadata for orthofisher](https://jlsteenwyk.com/orthofisher/CITATION.cff)
+- [orthofisher and OrthoSNAP compared](https://jlsteenwyk.com/orthofisher/other_software/)
 
 ## Documentation
 

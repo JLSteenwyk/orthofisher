@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 
-  <title>Other software &mdash; orthofisher documentation</title>
+  <title>orthofisher and OrthoSNAP compared &mdash; orthofisher documentation</title>
 
 
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -29,6 +29,28 @@
     <link rel="prev" title="Change log" href="../change_log/index.html" />
  
 <link rel="sitemap" type="application/xml" href="../sitemap.xml">
+
+
+
+
+
+
+<meta name="description" content="Compare orthofisher and OrthoSNAP, including how each project describes single-copy orthologs and which research paper introduced each tool.">
+<meta property="og:description" content="Compare orthofisher and OrthoSNAP, including how each project describes single-copy orthologs and which research paper introduced each tool.">
+
+<meta property="og:title" content="orthofisher and OrthoSNAP compared — orthofisher">
+<meta property="og:site_name" content="orthofisher">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jlsteenwyk.com/orthofisher/other_software/index.html">
+<meta property="og:image" content="https://jlsteenwyk.com/orthofisher/_static/img/orthofisher_full_logo.png">
+<meta property="og:image:alt" content="orthofisher logo">
+<meta name="twitter:card" content="summary">
+<link rel="help" type="text/plain" href="../llms.txt" title="Documentation index">
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/orthofisher/#software", "@type": "SoftwareSourceCode", "name": "orthofisher"}, "description": "Compare orthofisher and OrthoSNAP, including how each project describes single-copy orthologs and which research paper introduced each tool.", "headline": "orthofisher and OrthoSNAP compared", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "orthofisher documentation", "url": "https://jlsteenwyk.com/orthofisher/"}, "url": "https://jlsteenwyk.com/orthofisher/other_software/index.html"}
+</script>
+
 
 
 </head>
@@ -67,11 +89,10 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Release notes</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Other software</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#clipkit">ClipKIT</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#phykit">PhyKIT</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#treehouse">treehouse</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#ggpubfigs">ggpubfigs</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Compare tools</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#what-does-single-copy-mean-in-each-project">What does single-copy mean in each project?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#which-paper-should-i-cite">Which paper should I cite?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#other-projects">Other projects</a></li>
 </ul>
 </li>
 </ul>
@@ -129,7 +150,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Other software</li>
+      <li class="breadcrumb-item active">orthofisher and OrthoSNAP compared</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -138,53 +159,57 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="other-software">
-<span id="id1"></span><h1>Other software<a class="headerlink" href="#other-software" title="Link to this heading"></a></h1>
-<p>We are grateful that you are exploring our software! If this software is of interest
-to you, our other software will likely be too. Please see other software below.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<section id="clipkit">
-<h2>ClipKIT<a class="headerlink" href="#clipkit" title="Link to this heading"></a></h2>
-<p><a class="reference internal" href="../_images/clipkit_logo.jpg"><img alt="ClipKIT" src="../_images/clipkit_logo.jpg" style="width: 50%;" /></a></p>
-<p>A multiple sequence alignment trimming software for accurate phylogenomic inference</p>
-<p><a class="reference external" href="https://jlsteenwyk.com/publication_pdfs/2020_Steenwyk_etal_PLOS_Biology.pdf">Publication PDF</a>;
-<a class="reference external" href="https://jlsteenwyk.com/ClipKIT/">Documentation</a>;
-<a class="reference external" href="https://github.com/JLSteenwyk/ClipKIT">Source code</a></p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
+  <section id="orthofisher-and-orthosnap-compared">
+<span id="other-software"></span><h1>orthofisher and OrthoSNAP compared<a class="headerlink" href="#orthofisher-and-orthosnap-compared" title="Link to this heading"></a></h1>
+<p>orthofisher identifies members of predefined gene families across proteomes.
+OrthoSNAP identifies single-copy subgroups within gene family trees. Both papers
+discuss single-copy orthologs, but the term refers to different levels of a gene
+family.</p>
+<section id="what-does-single-copy-mean-in-each-project">
+<h2>What does single-copy mean in each project?<a class="headerlink" href="#what-does-single-copy-mean-in-each-project" title="Link to this heading"></a></h2>
+<p>The orthofisher documentation describes copy number for a target family in each
+proteome. OrthoSNAP describes subgroups within a larger family. A subgroup can
+contain one copy per represented species even when the full family contains
+several.</p>
 </section>
-<section id="phykit">
-<h2>PhyKIT<a class="headerlink" href="#phykit" title="Link to this heading"></a></h2>
-<p><a class="reference internal" href="../_images/phykit_logo.png"><img alt="PhyKIT" src="../_images/phykit_logo.png" style="width: 50%;" /></a></p>
-<p>A broadly applicable command line toolkit with 30 (and counting) functions for analyzing
-and processing phylogenetic trees and multiple sequence alignments.</p>
-<p><a class="reference external" href="https://jlsteenwyk.com/publication_pdfs/2021_Steenwyk_etal_Bioinformatics.pdf">Publication PDF</a>;
-<a class="reference external" href="https://jlsteenwyk.com/PhyKIT/">Documentation</a>;
-<a class="reference external" href="https://github.com/JLSteenwyk/PhyKIT">Source code</a></p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
+<section id="which-paper-should-i-cite">
+<h2>Which paper should I cite?<a class="headerlink" href="#which-paper-should-i-cite" title="Link to this heading"></a></h2>
+<p>Cite the paper for each tool you used and report its software version.
+The links below lead to the project documentation and original articles.</p>
+<dl class="simple" id="related-orthofisher">
+<dt><a class="reference internal" href="../index.html"><span class="doc">orthofisher</span></a></dt><dd><p>Gene identification and family copy number across proteomes.
+<a class="reference external" href="https://doi.org/10.1093/g3journal/jkab250">Steenwyk and Rokas (2021), G3 Genes|Genomes|Genetics</a></p>
+</dd>
+</dl>
+<dl class="simple" id="related-orthosnap">
+<dt><a class="reference external" href="https://jlsteenwyk.com/orthosnap/">OrthoSNAP</a></dt><dd><p>Single-copy subgroups within gene family trees.
+<a class="reference external" href="https://doi.org/10.1371/journal.pbio.3001827">Steenwyk et al. (2022), PLOS Biology</a></p>
+</dd>
+</dl>
+<dl class="simple" id="phykit">
+<dt><a class="reference external" href="https://jlsteenwyk.com/PhyKIT/">PhyKIT</a></dt><dd><p>Alignment statistics, phylogenetic trees, and trait evolution.
+<a class="reference external" href="https://doi.org/10.1093/bioinformatics/btab096">Steenwyk et al. (2021), Bioinformatics</a></p>
+</dd>
+</dl>
+<dl class="simple" id="clipkit">
+<dt><a class="reference external" href="https://jlsteenwyk.com/ClipKIT/">ClipKIT</a></dt><dd><p>Multiple sequence alignment trimming.
+<a class="reference external" href="https://doi.org/10.1371/journal.pbio.3001007">Steenwyk et al. (2020), PLOS Biology</a></p>
+</dd>
+</dl>
+<dl class="simple" id="related-biokit">
+<dt><a class="reference external" href="https://jlsteenwyk.com/BioKIT/">BioKIT</a></dt><dd><p>Molecular sequences, reads, and genome assemblies.
+<a class="reference external" href="https://doi.org/10.1093/genetics/iyac079">Steenwyk et al. (2022), Genetics</a></p>
+</dd>
+</dl>
 </section>
-<section id="treehouse">
-<h2>treehouse<a class="headerlink" href="#treehouse" title="Link to this heading"></a></h2>
-<p><a class="reference internal" href="../_images/treehouse_logo.png"><img alt="treehouse" src="../_images/treehouse_logo.png" style="width: 50%;" /></a></p>
-<p>prune user inputted phylogenies or phylogenies in our database using an intuitive graphical
-user interface.</p>
-<p><a class="reference external" href="https://jlsteenwyk.com/publication_pdfs/2019_Steenwyk_and_Rokas_BMC_Research_Notes.pdf">Publication PDF</a>;
-<a class="reference external" href="https://github.com/JLSteenwyk/treehouse">Documentation &amp; Source code</a></p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-</section>
-<section id="ggpubfigs">
-<h2>ggpubfigs<a class="headerlink" href="#ggpubfigs" title="Link to this heading"></a></h2>
-<p><a class="reference internal" href="../_images/ggpubfigs_logo.png"><img alt="ggpubfigs" src="../_images/ggpubfigs_logo.png" style="width: 50%;" /></a></p>
-<p>create publication ready figures that are colorblind friendly using our collection of ggplot2 themes</p>
-<p><a class="reference external" href="https://zenodo.org/record/4126988#.YCK_2ZNKhlc">Zenodo record</a>;
-<a class="reference external" href="https://github.com/JLSteenwyk/ggpubfigs">Documentation &amp; Source code</a></p>
+<section id="other-projects">
+<h2>Other projects<a class="headerlink" href="#other-projects" title="Link to this heading"></a></h2>
+<p id="treehouse"><a class="reference external" href="https://github.com/JLSteenwyk/treehouse">treehouse</a> is a graphical tool
+for pruning phylogenies. See the
+<a class="reference external" href="https://jlsteenwyk.com/publication_pdfs/2019_Steenwyk_and_Rokas_BMC_Research_Notes.pdf">treehouse paper</a>.</p>
+<p id="ggpubfigs"><a class="reference external" href="https://github.com/JLSteenwyk/ggpubfigs">ggpubfigs</a> provides ggplot2
+themes and color palettes. See its <a class="reference external" href="https://zenodo.org/records/4126988">Zenodo record</a>.</p>
+<p>Browse the <a class="reference external" href="https://jlsteenwyk.com/software.html">full software directory</a>.</p>
 </section>
 </section>
 
