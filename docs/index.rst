@@ -55,6 +55,10 @@ If you use orthofisher, cite Steenwyk and Rokas (2021), *orthofisher: a broadly
 applicable tool for automated gene identification and retrieval*, G3: Genes |
 Genomes | Genetics, `doi:10.1093/g3journal/jkab250 <https://doi.org/10.1093/g3journal/jkab250>`_.
 
+The documentation covers orthofisher |release|. Report the version you used.
+`Download citation metadata (CFF) <https://jlsteenwyk.com/orthofisher/CITATION.cff>`__
+or :doc:`compare related tools and their papers <other_software/index>`.
+
 .. toctree::
    :caption: Get started
    :hidden:
@@ -75,4 +79,4 @@ Genomes | Genetics, `doi:10.1093/g3journal/jkab250 <https://doi.org/10.1093/g3jo
 
    about/index
    Release notes <change_log/index>
-   other_software/index
+   Compare tools <other_software/index>
