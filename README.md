@@ -58,6 +58,8 @@ orthofisher is a command-line tool for identifying single-copy orthologs and est
 
 Steenwyk & Rokas (2021). [orthofisher: a broadly applicable tool for automated gene identification and retrieval](https://doi.org/10.1093/g3journal/jkab250). *G3 Genes|Genomes|Genetics*.
 
+[Download citation](https://jlsteenwyk.com/orthofisher/CITATION.cff) · [Compare related tools and papers](https://jlsteenwyk.com/orthofisher/other_software/)
+
 ## Guide
 [Quick Start](#quick-start)<br />
 [Performance Assessment](#performance-assessment)<br />

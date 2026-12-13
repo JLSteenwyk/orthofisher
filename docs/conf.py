@@ -81,6 +81,7 @@ html_baseurl = "https://jlsteenwyk.com/orthofisher/"
 html_title = project + " documentation"
 html_context = {
     "page_summaries": {
+        "other_software/index": "Compare orthofisher and OrthoSNAP, including how each project describes single-copy orthologs and which research paper introduced each tool.",
         "about/index": "Project background and published performance assessment for orthofisher, including comparisons with BUSCO and OrthoFinder.",
         "arguments/index": "Reference documentation for the orthofisher command-line interface.",
         "tutorial/index": "The official orthofisher tutorial and example data for the software described by Steenwyk and Rokas.",
@@ -98,6 +99,7 @@ html_extra_path = ["llms.txt"]
 html_context["software"] = {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
+    "@id": html_baseurl + "#software",
     "name": project,
     "version": release,
     "description": html_context["summary"],
@@ -235,6 +237,9 @@ epub_exclude_files = ["search.html"]
 def write_discovery_files(app, exception):
     if exception or app.builder.name != "html":
         return
+    # Publish the same citation record used by GitHub.
+    citation = Path(app.srcdir).parent / "CITATION.cff"
+    (Path(app.outdir) / "CITATION.cff").write_bytes(citation.read_bytes())
     (Path(app.outdir) / "software.jsonld").write_text(
         json.dumps(html_context["software"], indent=2) + "\n", encoding="utf-8"
     )

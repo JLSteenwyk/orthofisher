@@ -1,70 +1,69 @@
 .. _other_software:
 
+orthofisher and OrthoSNAP compared
+==================================
 
-Other software
-==============
+orthofisher identifies members of predefined gene families across proteomes.
+OrthoSNAP identifies single-copy subgroups within gene family trees. Both papers
+discuss single-copy orthologs, but the term refers to different levels of a gene
+family.
 
-We are grateful that you are exploring our software! If this software is of interest 
-to you, our other software will likely be too. Please see other software below.
+What does single-copy mean in each project?
+-------------------------------------------
 
-|
+The orthofisher documentation describes copy number for a target family in each
+proteome. OrthoSNAP describes subgroups within a larger family. A subgroup can
+contain one copy per represented species even when the full family contains
+several.
 
-ClipKIT
--------
-|ClipKIT|
+Which paper should I cite?
+--------------------------
 
-A multiple sequence alignment trimming software for accurate phylogenomic inference
+Cite the paper for each tool you used and report its software version.
+The links below lead to the project documentation and original articles.
 
-`Publication PDF <https://jlsteenwyk.com/publication_pdfs/2020_Steenwyk_etal_PLOS_Biology.pdf>`_;
-`Documentation <https://jlsteenwyk.com/ClipKIT/>`_;
-`Source code <https://github.com/JLSteenwyk/ClipKIT>`_
+.. _related-orthofisher:
 
-.. |ClipKIT| image:: ../_static/img/clipkit_logo.jpg
-   :width: 50%
+:doc:`orthofisher </index>`
+   Gene identification and family copy number across proteomes.
+   `Steenwyk and Rokas (2021), G3 Genes|Genomes|Genetics <https://doi.org/10.1093/g3journal/jkab250>`__
 
-|
+.. _related-orthosnap:
 
-PhyKIT
-------
-|PhyKIT|
+`OrthoSNAP <https://jlsteenwyk.com/orthosnap/>`__
+   Single-copy subgroups within gene family trees.
+   `Steenwyk et al. (2022), PLOS Biology <https://doi.org/10.1371/journal.pbio.3001827>`__
 
-A broadly applicable command line toolkit with 30 (and counting) functions for analyzing
-and processing phylogenetic trees and multiple sequence alignments.
+.. _phykit:
 
-`Publication PDF <https://jlsteenwyk.com/publication_pdfs/2021_Steenwyk_etal_Bioinformatics.pdf>`_;
-`Documentation <https://jlsteenwyk.com/PhyKIT/>`_;
-`Source code <https://github.com/JLSteenwyk/PhyKIT>`_
+`PhyKIT <https://jlsteenwyk.com/PhyKIT/>`__
+   Alignment statistics, phylogenetic trees, and trait evolution.
+   `Steenwyk et al. (2021), Bioinformatics <https://doi.org/10.1093/bioinformatics/btab096>`__
 
-.. |PhyKIT| image:: ../_static/img/phykit_logo.png
-   :width: 50%
+.. _clipkit:
 
-|
+`ClipKIT <https://jlsteenwyk.com/ClipKIT/>`__
+   Multiple sequence alignment trimming.
+   `Steenwyk et al. (2020), PLOS Biology <https://doi.org/10.1371/journal.pbio.3001007>`__
 
-treehouse
----------
+.. _related-biokit:
 
-|treehouse|
+`BioKIT <https://jlsteenwyk.com/BioKIT/>`__
+   Molecular sequences, reads, and genome assemblies.
+   `Steenwyk et al. (2022), Genetics <https://doi.org/10.1093/genetics/iyac079>`__
 
-prune user inputted phylogenies or phylogenies in our database using an intuitive graphical
-user interface.
+Other projects
+--------------
 
-`Publication PDF <https://jlsteenwyk.com/publication_pdfs/2019_Steenwyk_and_Rokas_BMC_Research_Notes.pdf>`_;
-`Documentation & Source code <https://github.com/JLSteenwyk/treehouse>`_
+.. _treehouse:
 
-.. |treehouse| image:: ../_static/img/treehouse_logo.png
-   :width: 50%
+`treehouse <https://github.com/JLSteenwyk/treehouse>`__ is a graphical tool
+for pruning phylogenies. See the
+`treehouse paper <https://jlsteenwyk.com/publication_pdfs/2019_Steenwyk_and_Rokas_BMC_Research_Notes.pdf>`__.
 
-|
+.. _ggpubfigs:
 
-ggpubfigs
----------
+`ggpubfigs <https://github.com/JLSteenwyk/ggpubfigs>`__ provides ggplot2
+themes and color palettes. See its `Zenodo record <https://zenodo.org/records/4126988>`__.
 
-|ggpubfigs|
-
-create publication ready figures that are colorblind friendly using our collection of ggplot2 themes
-
-`Zenodo record <https://zenodo.org/record/4126988#.YCK_2ZNKhlc>`_;
-`Documentation & Source code <https://github.com/JLSteenwyk/ggpubfigs>`_
-
-.. |ggpubfigs| image:: ../_static/img/ggpubfigs_logo.png
-   :width: 50%
+Browse the `full software directory <https://jlsteenwyk.com/software.html>`__.
