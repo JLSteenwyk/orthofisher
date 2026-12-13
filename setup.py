@@ -23,7 +23,13 @@ REQUIRES = ["biopython>=1.82", "numpy>=1.24.0", "pyhmmer>=0.12.3", "tqdm>=4.66.3
 
 setup(
     name="orthofisher",
-    description="orthofisher",
+    description="orthofisher is a command-line tool for identifying single-copy orthologs and estimating gene family copy number across proteomes.",
+    keywords=["orthology", "phylogenomics", "gene identification", "gene copy number"],
+    project_urls={
+        "Documentation": "https://jlsteenwyk.com/orthofisher/",
+        "Issues": "https://github.com/JLSteenwyk/orthofisher/issues",
+        "Publication": "https://doi.org/10.1093/g3journal/jkab250",
+    },
     long_description=long_description,
     long_description_content_type="text/markdown",
     author="Jacob L. Steenwyk",

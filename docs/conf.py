@@ -6,8 +6,12 @@
 # full list see the documentation:
 # http://www.sphinx-doc.org/en/master/config
 
+import json
 import os
 import sys
+from pathlib import Path
+from runpy import run_path
+from xml.etree import ElementTree
 
 from collections import OrderedDict
 
@@ -29,7 +33,7 @@ author = "Jacob L. Steenwyk <jlsteenwyk@gmail.com>"
 # The short X.Y version
 # version = "0.0.1"
 # The full version, including alpha/beta/rc tags
-# release = "0.0.1-alpha"
+release = run_path(str(Path(__file__).resolve().parents[1] / "orthofisher/version.py"))["__version__"]
 
 
 # -- General configuration ---------------------------------------------------
@@ -72,7 +76,40 @@ pygments_style = None
 
 
 # -- Options for HTML output -------------------------------------------------
-# Favicon
+# Search and sharing metadata
+html_baseurl = "https://jlsteenwyk.com/orthofisher/"
+html_title = project + " documentation"
+html_context = {
+    "page_summaries": {
+        "about/index": "Project background and published performance assessment for orthofisher, including comparisons with BUSCO and OrthoFinder.",
+        "arguments/index": "Reference documentation for the orthofisher command-line interface.",
+        "tutorial/index": "The official orthofisher tutorial and example data for the software described by Steenwyk and Rokas.",
+        "install/index": "Supported Python versions, package sources, and installation information for orthofisher.",
+        "change_log/index": "orthofisher release history, version-specific changes, and bug fixes.",
+        "frequently_asked_questions/index": "Answers to common questions about the orthofisher software and its documentation.",
+    },
+    "site_url": html_baseurl,
+    "home_title": "orthofisher — Gene identification and retrieval for phylogenomics",
+    "summary": "orthofisher is a command-line tool for identifying single-copy orthologs and estimating gene family copy number across proteomes.",
+    "repository": "https://github.com/JLSteenwyk/orthofisher",
+    "publication": "https://doi.org/10.1093/g3journal/jkab250",
+}
+html_extra_path = ["llms.txt"]
+html_context["software"] = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": project,
+    "version": release,
+    "description": html_context["summary"],
+    "url": html_baseurl + "index.html",
+    "codeRepository": html_context["repository"],
+    "programmingLanguage": "Python",
+    "license": "https://opensource.org/licenses/MIT",
+    "citation": html_context["publication"],
+    "sameAs": "https://pypi.org/project/orthofisher/",
+    "subjectOf": {"@type": "DigitalDocument", "url": html_baseurl + "llms.txt"},
+}
+
 html_favicon = "_static/img/flavicon.png"
 
 # The theme to use for HTML and HTML Help pages.  See the documentation for
@@ -195,5 +232,22 @@ epub_exclude_files = ["search.html"]
 
 
 # -- Setup -------------------------------------------------
+def write_discovery_files(app, exception):
+    if exception or app.builder.name != "html":
+        return
+    (Path(app.outdir) / "software.jsonld").write_text(
+        json.dumps(html_context["software"], indent=2) + "\n", encoding="utf-8"
+    )
+    urls = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for doc in sorted(app.env.found_docs):
+        uri = app.builder.get_target_uri(doc)
+        entry = ElementTree.SubElement(urls, "url")
+        ElementTree.SubElement(entry, "loc").text = app.config.html_baseurl + uri
+    ElementTree.ElementTree(urls).write(
+        Path(app.outdir) / "sitemap.xml", encoding="utf-8", xml_declaration=True
+    )
+
+
 def setup(app):
+    app.connect("build-finished", write_discovery_files)
     app.add_css_file("custom.css")
