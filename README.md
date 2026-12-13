@@ -1,6 +1,10 @@
+# orthofisher — Gene identification and retrieval for phylogenomics
+
+orthofisher is a command-line tool for identifying single-copy orthologs and estimating gene family copy number across proteomes.
+
 <p align="center">
   <a href="https://github.com/jlsteenwyk/orthofisher">
-    <img src="https://raw.githubusercontent.com/JLSteenwyk/orthofisher/master/docs/_static/img/orthofisher_full_logo.png" alt="Logo" width="400">
+    <img src="https://raw.githubusercontent.com/JLSteenwyk/orthofisher/main/docs/_static/img/orthofisher_full_logo.png" alt="orthofisher logo" width="400">
   </a>
   <p align="center">
     <a href="https://jlsteenwyk.com/orthofisher/">Docs</a>
@@ -44,16 +48,15 @@
     </p>
 </p>
 
-<br />
+[Documentation](https://jlsteenwyk.com/orthofisher/) · [Performance assessment](https://jlsteenwyk.com/orthofisher/about/#performance-assessment) · [FAQ](https://jlsteenwyk.com/orthofisher/frequently_asked_questions/)
 
-Orthofisher conducts automated and high-throughout identification of a predetermined set of orthologs, which can be used for phylgenomics, gene family copy number determination and more!<br /><br />
+## Resources for agents
 
-If you found orthofisher useful, please cite *orthofisher: a broadly applicable tool for automated gene identification and retrieval*. Steenwyk & Rokas 2021, G3 Genes|Genomes|Genetics. doi: [10.1093/g3journal/jkab250](https://academic.oup.com/g3journal/advance-article/doi/10.1093/g3journal/jkab250/6321954?login=true).
-<br /><br />
+[Agent guide](https://github.com/JLSteenwyk/orthofisher/blob/main/AGENTS.md) · [Documentation index](https://github.com/JLSteenwyk/orthofisher/blob/main/docs/llms.txt) · [Software metadata](https://jlsteenwyk.com/orthofisher/software.jsonld)
 
----
+## How to cite orthofisher
 
-<br />
+Steenwyk & Rokas (2021). [orthofisher: a broadly applicable tool for automated gene identification and retrieval](https://doi.org/10.1093/g3journal/jkab250). *G3 Genes|Genomes|Genetics*.
 
 ## Guide
 [Quick Start](#quick-start)<br />

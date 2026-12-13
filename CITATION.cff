@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use orthofisher, please cite the paper below."
+title: orthofisher
+type: software
+authors:
+  - family-names: Steenwyk
+    given-names: Jacob L.
+repository-code: "https://github.com/JLSteenwyk/orthofisher"
+url: "https://jlsteenwyk.com/orthofisher/"
+license: MIT
+abstract: "orthofisher is a command-line tool for identifying single-copy orthologs and estimating gene family copy number across proteomes."
+keywords:
+  - orthology
+  - phylogenomics
+  - gene identification
+  - gene copy number
+preferred-citation:
+  type: article
+  title: "orthofisher: a broadly applicable tool for automated gene identification and retrieval"
+  authors:
+    - family-names: Steenwyk
+      given-names: Jacob L.
+    - family-names: Rokas
+      given-names: Antonis
+  journal: "G3 Genes|Genomes|Genetics"
+  year: 2021
+  doi: "10.1093/g3journal/jkab250"
