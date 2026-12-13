@@ -1,0 +1,19 @@
+# orthofisher
+
+> orthofisher is a command-line tool for identifying single-copy orthologs and estimating gene family copy number across proteomes.
+
+## Project and citation
+
+- [GitHub repository](https://github.com/JLSteenwyk/orthofisher)
+- [PyPI distribution](https://pypi.org/project/orthofisher/)
+- [Steenwyk and Rokas (2021), G3](https://doi.org/10.1093/g3journal/jkab250)
+- [Agent guide](https://github.com/JLSteenwyk/orthofisher/blob/main/AGENTS.md)
+- [Versioned software metadata](https://jlsteenwyk.com/orthofisher/software.jsonld)
+
+## Documentation
+
+- [Official documentation](https://jlsteenwyk.com/orthofisher/)
+- [Project background and benchmarks](https://jlsteenwyk.com/orthofisher/about/)
+- [Command reference](https://jlsteenwyk.com/orthofisher/arguments/)
+- [FAQ](https://jlsteenwyk.com/orthofisher/frequently_asked_questions/)
+- [Release notes](https://jlsteenwyk.com/orthofisher/change_log/)

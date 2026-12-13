@@ -1,0 +1,17 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "orthofisher",
+  "version": "1.3.0",
+  "description": "orthofisher is a command-line tool for identifying single-copy orthologs and estimating gene family copy number across proteomes.",
+  "url": "https://jlsteenwyk.com/orthofisher/index.html",
+  "codeRepository": "https://github.com/JLSteenwyk/orthofisher",
+  "programmingLanguage": "Python",
+  "license": "https://opensource.org/licenses/MIT",
+  "citation": "https://doi.org/10.1093/g3journal/jkab250",
+  "sameAs": "https://pypi.org/project/orthofisher/",
+  "subjectOf": {
+    "@type": "DigitalDocument",
+    "url": "https://jlsteenwyk.com/orthofisher/llms.txt"
+  }
+}
