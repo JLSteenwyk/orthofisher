@@ -17,7 +17,7 @@
 
   
     <link rel="shortcut icon" href="../_static/flavicon.png"/>
-    <link rel="canonical" href="https://jlsteenwyk.com/orthofisher/frequently_asked_questions/index.html" />
+    <link rel="canonical" href="https://jlsteenwyk.com/orthofisher/frequently_asked_questions/" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=1f29e9d3"></script>
@@ -47,14 +47,14 @@
 <meta property="og:title" content="FAQ — orthofisher">
 <meta property="og:site_name" content="orthofisher">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://jlsteenwyk.com/orthofisher/frequently_asked_questions/index.html">
+<meta property="og:url" content="https://jlsteenwyk.com/orthofisher/frequently_asked_questions/">
 <meta property="og:image" content="https://jlsteenwyk.com/orthofisher/_static/img/orthofisher_full_logo.png">
 <meta property="og:image:alt" content="orthofisher logo">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="../llms.txt" title="Documentation index">
 
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/orthofisher/#software", "@type": "SoftwareSourceCode", "name": "orthofisher"}, "description": "Answers to common questions about the orthofisher software and its documentation.", "headline": "FAQ", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "orthofisher documentation", "url": "https://jlsteenwyk.com/orthofisher/"}, "url": "https://jlsteenwyk.com/orthofisher/frequently_asked_questions/index.html"}
+{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/orthofisher/#software", "@type": "SoftwareSourceCode", "name": "orthofisher"}, "description": "Answers to common questions about the orthofisher software and its documentation.", "headline": "FAQ", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "orthofisher documentation", "url": "https://jlsteenwyk.com/orthofisher/"}, "url": "https://jlsteenwyk.com/orthofisher/frequently_asked_questions/"}
 </script>
 
 
@@ -89,7 +89,11 @@
 <p class="caption" role="heading"><span class="caption-text">Use orthofisher</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../arguments/index.html">Arguments</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Frequently asked questions</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Frequently asked questions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#how-do-i-troubleshoot-installation">How do I troubleshoot installation?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#why-does-orthofisher-stop-with-filenotfounderror-for-hmmsearch">Why does orthofisher stop with FileNotFoundError for hmmsearch?</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul>
@@ -162,20 +166,18 @@
              
   <section id="faq">
 <span id="id1"></span><h1>FAQ<a class="headerlink" href="#faq" title="Link to this heading"></a></h1>
-<p><strong>How do I troubleshoot installation?</strong></p>
+<section id="how-do-i-troubleshoot-installation">
+<h2>How do I troubleshoot installation?<a class="headerlink" href="#how-do-i-troubleshoot-installation" title="Link to this heading"></a></h2>
 <p>Follow the steps in <a class="reference internal" href="../install/index.html"><span class="doc">the installation guide</span></a>. If you are still running into issues, please contact the main
 software developer via <a class="reference external" href="https://jlsteenwyk.com/contact.html">email</a> or
 <a class="reference external" href="https://twitter.com/jlsteenwyk">twitter</a>.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>Why does orthofisher stop with</strong> <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code> <strong>for</strong> <code class="docutils literal notranslate"><span class="pre">hmmsearch</span></code><strong>?</strong></p>
+</section>
+<section id="why-does-orthofisher-stop-with-filenotfounderror-for-hmmsearch">
+<h2>Why does orthofisher stop with FileNotFoundError for hmmsearch?<a class="headerlink" href="#why-does-orthofisher-stop-with-filenotfounderror-for-hmmsearch" title="Link to this heading"></a></h2>
 <p>Versions through 1.2.0 use the HMMER executables. Check your installed
 version with <code class="docutils literal notranslate"><span class="pre">orthofisher</span> <span class="pre">--version</span></code>. To use PyHMMER, upgrade in the same
 environment with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--upgrade</span> <span class="pre">orthofisher</span></code>.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
+</section>
 </section>
 
 
