@@ -83,10 +83,10 @@ html_context = {
     "page_summaries": {
         "other_software/index": "Compare orthofisher and OrthoSNAP, including how each project describes single-copy orthologs and which research paper introduced each tool.",
         "about/index": "Project background and published performance assessment for orthofisher, including comparisons with BUSCO and OrthoFinder.",
-        "arguments/index": "Reference documentation for the orthofisher command-line interface.",
+        "arguments/index": "Look up every orthofisher argument, including the FASTA and HMM input lists, and see which output files each run creates.",
         "tutorial/index": "The official orthofisher tutorial and example data for the software described by Steenwyk and Rokas.",
         "install/index": "Supported Python versions, package sources, and installation information for orthofisher.",
-        "change_log/index": "orthofisher release history, version-specific changes, and bug fixes.",
+        "change_log/index": "orthofisher release history, with version-specific changes, search engine updates, supported Python versions and bug fixes.",
         "frequently_asked_questions/index": "Answers to common questions about the orthofisher software and its documentation.",
     },
     "site_url": html_baseurl,
@@ -103,7 +103,7 @@ html_context["software"] = {
     "name": project,
     "version": release,
     "description": html_context["summary"],
-    "url": html_baseurl + "index.html",
+    "url": html_baseurl,
     "codeRepository": html_context["repository"],
     "programmingLanguage": "Python",
     "license": "https://opensource.org/licenses/MIT",
@@ -233,6 +233,18 @@ epub_exclude_files = ["search.html"]
 
 
 # -- Setup -------------------------------------------------
+def public_url(app, uri):
+    """Return the address other sites link to, which leaves out index.html."""
+    if uri == "index.html" or uri.endswith("/index.html"):
+        uri = uri.removesuffix("index.html")
+    return app.config.html_baseurl + uri
+
+
+def use_public_url(app, pagename, templatename, context, doctree):
+    if pagename in app.env.found_docs:
+        context["pageurl"] = public_url(app, app.builder.get_target_uri(pagename))
+
+
 def write_discovery_files(app, exception):
     if exception or app.builder.name != "html":
         return
@@ -246,13 +258,14 @@ def write_discovery_files(app, exception):
     for doc in sorted(app.env.found_docs):
         uri = app.builder.get_target_uri(doc)
         entry = ElementTree.SubElement(urls, "url")
-        ElementTree.SubElement(entry, "loc").text = app.config.html_baseurl + uri
+        ElementTree.SubElement(entry, "loc").text = public_url(app, uri)
     ElementTree.ElementTree(urls).write(
         Path(app.outdir) / "sitemap.xml", encoding="utf-8", xml_declaration=True
     )
 
 
 def setup(app):
+    app.connect("html-page-context", use_public_url)
     app.connect("build-finished", write_discovery_files)
     app.add_css_file("custom.css")
     # Only the hosted docs should load the shared GA4 configuration.
