@@ -6,6 +6,12 @@ Change log
 
 Major changes to orthofisher are summarized here.
 
+**Unreleased**
+
+- Protein searches with two or more CPU workers, which is the default, read each
+  proteome once instead of once per HMM. Runs with many HMMs take less time, and
+  results are unchanged.
+
 **1.3.0**
 
 - Protein and nucleotide searches now use PyHMMER, which pip installs with orthofisher.

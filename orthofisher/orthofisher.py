@@ -60,6 +60,7 @@ def execute(
         ortholog_presence_absence_stats = list(stats_from_checkpoint.get(fasta_name, [0, 0, 0]))
         record_dict = SeqIO.index(fasta[0], "fasta")
         name = f"{fasta[1]} " if len(fasta) > 1 else ""
+        loaded_targets = {}
 
         try:
             ## loop through HMMs
@@ -86,7 +87,10 @@ def execute(
                 try:
                     search_tool = determine_search_tool(seq_type, hmm[0])
                     # execute hmmsearch
-                    conduct_hmm_search(hmmsearch_out, hmm[0], fasta[0], evalue, cpu, search_tool=search_tool)
+                    conduct_hmm_search(
+                        hmmsearch_out, hmm[0], fasta[0], evalue, cpu,
+                        search_tool=search_tool, loaded_targets=loaded_targets
+                    )
 
                     # identify single copy orthologs and write them to separate scog files
                     check_hmmsearch_output(hmmsearch_out)

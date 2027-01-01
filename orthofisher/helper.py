@@ -2,6 +2,7 @@ import os
 import os.path
 import shutil
 import csv
+from contextlib import nullcontext
 from dataclasses import dataclass
 from itertools import chain
 from pathlib import Path
@@ -79,24 +80,41 @@ def conduct_hmm_search(
     fasta: str,
     evalue: float,
     cpu: int,
-    search_tool: str = "hmmsearch"
+    search_tool: str = "hmmsearch",
+    loaded_targets: dict | None = None
 ):
-    """Run a PyHMMER search and write its per-target HMMER table."""
+    """
+    Run a PyHMMER search and write its per-target HMMER table.
+
+    Pass the same loaded_targets dict to every search of one FASTA file to read
+    the file once. Only protein searches with more than one CPU worker use it,
+    because the others stream the file.
+    """
     try:
         with plan7.HMMFile(hmm) as models:
             first = models.read()
             if first is None:
                 raise ValueError("the HMM file contains no models")
             queries = chain((first,), models)
-            with easel.SequenceFile(
-                fasta, format="fasta", digital=True, alphabet=first.alphabet
+            in_memory = search_tool == "hmmsearch" and cpu > 1
+            if loaded_targets is None:
+                loaded_targets = {}
+            # Sequences are encoded with the alphabet of the model.
+            target_key = (fasta, first.alphabet.type)
+            with (
+                nullcontext() if in_memory and target_key in loaded_targets
+                else easel.SequenceFile(
+                    fasta, format="fasta", digital=True, alphabet=first.alphabet
+                )
             ) as sequences:
                 if search_tool == "nhmmer":
                     results = hmmer.nhmmer(queries, sequences, cpus=cpu, E=evalue)
                 elif search_tool == "hmmsearch":
                     # PyHMMER shares an in-memory target block across protein search workers.
-                    targets = sequences.read_block() if cpu > 1 else sequences
-                    parallel = "targets" if cpu > 1 else "queries"
+                    if in_memory and target_key not in loaded_targets:
+                        loaded_targets[target_key] = sequences.read_block()
+                    targets = loaded_targets[target_key] if in_memory else sequences
+                    parallel = "targets" if in_memory else "queries"
                     results = hmmer.hmmsearch(queries, targets, cpus=cpu, E=evalue, parallel=parallel)
                 else:
                     raise ValueError(f"unknown search tool {search_tool!r}")
