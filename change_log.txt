@@ -1,3 +1,6 @@
+Unreleased
+  - protein searches with two or more CPU workers read each proteome once instead of once per HMM
+
 1.3.0
   - protein and nucleotide searches now use PyHMMER, installed automatically with orthofisher
   - pip and source installations no longer need HMMER executables on PATH
